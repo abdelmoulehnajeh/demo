@@ -1,0 +1,115 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                    POINTEUSE INSTALLATION GUIDE                           ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+QUICK START:
+============
+
+1. Extract all installer files to a folder
+2. Right-click on "START-INSTALLER.bat"
+3. Select "Run as administrator"
+4. Wait for the installation to complete
+
+WHAT THE INSTALLER DOES:
+========================
+
+✓ Checks for Node.js (installs if missing)
+✓ Checks for PostgreSQL (installs if missing)
+✓ Creates the "pointeuse" database
+✓ Initializes the database schema with all tables and functions
+✓ No data is inserted - database is completely empty
+
+SYSTEM REQUIREMENTS:
+====================
+
+✓ Windows 10 or later (64-bit)
+✓ Administrator rights
+✓ Internet connection (for downloading Node.js and PostgreSQL)
+✓ At least 2GB free disk space
+✓ At least 1GB RAM
+
+DEFAULT CREDENTIALS:
+====================
+
+PostgreSQL:
+  - Host: localhost
+  - Port: 5432
+  - Username: postgres
+  - Password: postgres
+  - Database: pointeuse
+
+(Change these after installation for production use)
+
+MANUAL STEPS AFTER INSTALLATION:
+================================
+
+After the installer completes:
+
+1. Extract your Pointeuse application files
+
+2. Open Command Prompt in the application folder
+
+3. Install Node dependencies:
+   npm install
+
+4. Build the application:
+   npm run build
+
+5. Start the application:
+   npm start
+
+6. Open your browser and go to:
+   http://localhost:3000
+
+TROUBLESHOOTING:
+================
+
+"Administrator rights required":
+  - Right-click the batch file
+  - Select "Run as administrator"
+
+"install.ps1 not found":
+  - Make sure all files are in the same directory
+  - Do not move files around
+
+PostgreSQL connection failed:
+  - Check if PostgreSQL is installed and running
+  - Try restarting your computer after installation
+  - Ensure port 5432 is not blocked by firewall
+
+Node.js not found after installation:
+  - Restart your computer
+  - Run the installer again
+
+DATABASE INITIALIZATION:
+========================
+
+The installation automatically runs the complete-schema.sql file which creates:
+
+TABLES:
+  - departments: Hospital/Organization departments
+  - users: Employee data with ZKTeco integration
+  - pointage: Raw attendance records
+  - attendance_summary: Daily attendance summaries
+  - sync_logs: Data synchronization audit trail
+  - device_status_logs: Device connection status tracking
+
+FUNCTIONS:
+  - update_attendance_summary(): Auto-calculates daily hours
+  - get_user_daily_attendance(): Retrieve specific day attendance
+  - get_attendance_range(): Retrieve attendance for date range
+
+All functions are production-ready with proper error handling.
+
+NEED HELP?
+==========
+
+1. Check that all installer files are present
+2. Ensure you have administrator rights
+3. Verify internet connection for downloads
+4. Restart your computer and try again
+5. Check the command output for specific error messages
+
+For more information, visit the Pointeuse documentation.
+
+════════════════════════════════════════════════════════════════════════════

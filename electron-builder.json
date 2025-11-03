@@ -1,0 +1,20 @@
+{
+  "appId": "com.pointeuse.app",
+  "productName": "Pointeuse",
+  "directories": {
+    "output": "dist",
+    "buildResources": "assets"
+  },
+  "files": ["electron/**/*", ".next/**/*", "node_modules/**/*", "package.json"],
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Pointeuse"
+  },
+  "win": {
+    "target": ["nsis", "portable"],
+    "certificateFile": null
+  }
+}

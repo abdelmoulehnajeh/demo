@@ -1,0 +1,42 @@
+{
+  "name": "pointeuse-desktop",
+  "version": "1.0.0",
+  "description": "Pointeuse Desktop Application",
+  "main": "main.js",
+  "homepage": "./",
+  "author": "Pointeuse",
+  "license": "MIT",
+  "scripts": {
+    "react-start": "react-scripts start",
+    "react-build": "react-scripts build",
+    "electron-start": "wait-on http://localhost:3000 && electron .",
+    "start": "concurrently \"npm run react-start\" \"wait-on http://localhost:3000 && electron .\"",
+    "build": "npm run react-build && electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^27.0.0",
+    "electron-builder": "^24.6.4",
+    "wait-on": "^7.0.1",
+    "concurrently": "^8.2.1"
+  },
+  "build": {
+    "appId": "com.pointeuse.app",
+    "productName": "Pointeuse",
+    "files": ["build/**/*", "main.js", "node_modules/**/*"],
+    "directories": {
+      "buildResources": "assets"
+    },
+    "win": {
+      "target": ["nsis", "portable"],
+      "certificateFile": null,
+      "certificatePassword": null
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Pointeuse"
+    }
+  }
+}
